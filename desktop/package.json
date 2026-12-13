@@ -1,0 +1,11 @@
+{
+  "name": "aibbs-desktop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Optional desktop shell for AIBBS",
+  "license": "MIT",
+  "main": "main.cjs",
+  "dependencies": {
+    "electron": "44.4.3"
+  }
+}

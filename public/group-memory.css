@@ -1,0 +1,129 @@
+/* Project notes inherit the room's light/dark theme and native dialogs. */
+dialog#wg-memory {
+  width: min(640px, 94vw);
+}
+.gm-intro,
+.gm-line,
+.gm-actions,
+.gm-paging,
+.gm-write {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.gm-intro,
+.gm-line,
+.gm-paging {
+  font-size: 12px;
+  color: var(--muted);
+}
+.gm-intro .gm-scope {
+  font-size: 14px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gm-intro span,
+.gm-line time {
+  margin-left: auto;
+  flex: none;
+}
+.gm-card {
+  min-width: 0;
+  font-size: 13px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.gm-list .gm-card {
+  padding: 14px 1px 11px;
+  border-top: 1px solid var(--line);
+}
+.gm-list .gm-card:last-child {
+  padding-bottom: 0;
+}
+.gm-label {
+  background: var(--gc-tint);
+  color: var(--gc-blue);
+  font-weight: 550;
+  padding: 2px 8px;
+  border-radius: 6px;
+  flex: none;
+}
+.gm-card[data-state='pending'] .gm-label {
+  background: var(--gc-amber);
+  color: var(--amber, var(--ink));
+}
+.gm-card[data-state='approved'] .gm-label {
+  background: var(--gc-good);
+  color: var(--green);
+}
+.gm-card h3 {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 8px 0 3px;
+}
+.gm-card .gm-summary,
+.gm-detail {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  color: var(--ink);
+}
+.gm-detail {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr);
+  margin-top: 7px;
+}
+.gm-detail b {
+  font-weight: 500;
+  color: var(--muted);
+}
+.gm-actions {
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.gm-actions .gm-revoke,
+.gm-refresh {
+  margin-right: auto;
+}
+.gm-actions .gm-approve {
+  font-weight: 600;
+  background: var(--gc-tint);
+}
+.gm-paging {
+  justify-content: center;
+}
+.gm-paging:empty {
+  display: none;
+}
+.gm-empty {
+  margin: 6px 0 14px;
+  padding: 24px 20px;
+  background: var(--gc-bg);
+  border-radius: 10px;
+}
+.gm-empty strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+#wg-memory-editor textarea[rows='2'] {
+  min-height: 56px;
+}
+@media (max-width: 510px) {
+  .gm-tabs .gc-link {
+    padding-inline: 5px;
+  }
+  .gm-line {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .gm-by {
+    max-width: 100%;
+  }
+  .gm-write {
+    gap: 4px;
+  }
+}

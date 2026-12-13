@@ -1,0 +1,741 @@
+#page-board.show-workgroups :is(.board-spacebar, #board-error),
+#board-view-groups[hidden],
+#board-view-groups [hidden],
+.wg-dialog [hidden] {
+  display: none;
+}
+.wg-toolbar,
+.wg-heading,
+.wg-compose-actions,
+.wg-msg-meta,
+.wg-reply {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wg-toolbar {
+  margin: 0 0 14px;
+  flex-wrap: wrap;
+}
+.wg-toolbar label,
+.wg-toolbar #wg-sync,
+.wg-compose-actions span,
+.wg-meta,
+.wg-heading > span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.wg-toolbar select,
+.wg-dialog select,
+.wg-dialog input,
+#wg-body {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px 10px;
+}
+.wg-toolbar select {
+  max-width: 60%;
+  min-width: 115px;
+}
+.wg-toolbar #wg-sync {
+  margin-left: auto;
+}
+.wg-toolbar .icon-button {
+  height: 30px;
+  width: 30px;
+}
+.wg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(225px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.wg-card,
+.wg-dialog {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  min-width: 0;
+}
+.wg-heading {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 15px;
+}
+.wg-heading h3 {
+  font-size: 14px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.wg-heading > span {
+  max-width: 54%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wg-heading small {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-left: 5px;
+}
+.wg-card .text-button,
+.wg-dialog .text-button {
+  font-size: 11px;
+}
+#wg-stream {
+  height: clamp(220px, 35vh, 480px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 4px 16px;
+}
+.wg-empty {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+  padding: 18px 0;
+  margin: 0;
+}
+.wg-message,
+.wg-session,
+.wg-candidate {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.wg-message:last-child,
+.wg-session:last-child,
+.wg-candidate:last-child {
+  border-bottom: 0;
+}
+.wg-msg-meta {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.wg-msg-meta strong,
+.wg-session strong,
+.wg-candidate strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.wg-msg-meta time,
+.wg-msg-kind {
+  font-size: 10px;
+  color: var(--muted);
+}
+.wg-msg-meta button {
+  margin-left: auto;
+}
+.wg-body,
+.wg-quote,
+.wg-session p,
+.wg-message details {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.wg-body {
+  line-height: 1.7;
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+.wg-quote,
+.wg-reply {
+  border-left: 2px solid #baa339;
+  padding: 4px 8px;
+  margin: 7px 0 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.wg-message details {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 7px;
+}
+.wg-message details summary {
+  cursor: pointer;
+}
+#wg-older {
+  display: block;
+  margin: auto;
+}
+#wg-newer {
+  display: block;
+  margin: 4px auto;
+}
+#wg-compose {
+  padding: 12px 15px;
+  border-top: 1px solid var(--line);
+}
+#wg-body {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  min-height: 55px;
+  max-height: 220px;
+  font: inherit;
+  font-size: 13px;
+}
+.wg-reply {
+  justify-content: space-between;
+  margin: 0 0 8px;
+}
+.wg-reply span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.wg-reply button {
+  flex-shrink: 0;
+}
+.wg-compose-actions {
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.wg-compose-actions .primary {
+  padding: 6px 18px;
+  min-height: 32px;
+}
+#wg-presence {
+  padding: 0 15px;
+  max-height: 65vh;
+  overflow: auto;
+}
+.wg-session header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+#wg-recent {
+  border-top: 1px solid var(--line);
+}
+#wg-recent summary {
+  cursor: pointer;
+  padding: 10px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+#wg-recent-count {
+  font-variant-numeric: tabular-nums;
+  margin-left: 4px;
+}
+.wg-session p,
+.wg-candidate p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.wg-session .wg-meta,
+.wg-candidate .wg-meta {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.wg-state {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+.wg-state[data-state='working'] {
+  color: #74c7a4;
+}
+.wg-state:is([data-state='blocked'], [data-state='waiting_user']) {
+  color: #e9bc63;
+}
+html[data-theme='light'] .wg-state[data-state='working'] {
+  color: #256749;
+}
+html[data-theme='light'] .wg-state:is([data-state='blocked'], [data-state='waiting_user']) {
+  color: #876014;
+}
+.wg-dialog {
+  width: min(480px, 90vw);
+  max-height: 82vh;
+  overflow: auto;
+  padding: 20px;
+}
+.wg-dialog h2 {
+  font-size: 19px;
+  margin: 0 0 10px;
+}
+.wg-dialog .wg-heading {
+  padding: 0 0 8px;
+}
+.wg-dialog .wg-heading h2 {
+  margin: 0;
+}
+.wg-dialog .field {
+  margin: 12px 0;
+}
+.wg-dialog .field input {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+.wg-dialog > p,
+.wg-dialog form > p {
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.wg-dialog::backdrop {
+  background: #07132188;
+}
+.wg-candidate {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+.wg-candidate > div {
+  min-width: 0;
+}
+.wg-candidate select {
+  font-size: 12px;
+}
+@media (max-width: 880px) {
+  .wg-layout {
+    grid-template-columns: minmax(0, 1.4fr) minmax(195px, 1fr);
+    gap: 10px;
+  }
+}
+@media (max-width: 720px) {
+  .wg-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #wg-stream {
+    height: 32vh;
+    min-height: 185px;
+  }
+  #wg-presence {
+    max-height: 45vh;
+  }
+  .wg-toolbar {
+    gap: 7px;
+  }
+}
+
+/* Project rules and individual window choices share one preview. */
+#wg-create {
+  width: min(680px, 94vw);
+  max-height: 92dvh;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 16px;
+}
+#wg-create-form {
+  display: flex;
+  flex-direction: column;
+  max-height: 91dvh;
+  min-height: 0;
+}
+#wg-create-form > header,
+#wg-create-form > .dialog-actions,
+.wg-folder-row,
+.wg-pick-head,
+.wg-filter,
+.wg-candidate > label,
+.wg-candidate-title,
+.wg-folders {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+#wg-create-form > header,
+#wg-create-form > .dialog-actions {
+  flex: none;
+  padding: 14px 22px;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  margin: 0;
+}
+#wg-create-form > .dialog-actions {
+  border-bottom: 0;
+  border-top: 1px solid var(--line);
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+#wg-create-title {
+  margin: 0;
+  font-size: 18px;
+}
+.wg-setup {
+  padding: 16px 22px;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.wg-setup .field {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.wg-setup .field input {
+  display: block;
+  margin: 5px 0 0;
+  width: 100%;
+}
+.wg-rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+.wg-rules legend {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0 0 9px;
+}
+.wg-rules label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 14px;
+  cursor: pointer;
+}
+.wg-rules label:has(:checked) {
+  background: var(--hover, var(--bg));
+  border-color: var(--link, #557eac);
+}
+.wg-rules input[type='radio'] {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: var(--link, #356cb3);
+}
+.wg-rules small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+  line-height: 1.55;
+}
+.wg-folders {
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 9px;
+}
+.wg-folder,
+.wg-folders select {
+  max-width: 142px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: var(--inset, var(--bg));
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+.wg-folder:hover {
+  color: var(--ink);
+  background: var(--hover, var(--bg));
+}
+.wg-folder[aria-pressed='true'] {
+  background: #1c3858;
+  color: white;
+}
+.wg-folder-row input,
+.wg-filter input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  font-size: 13px;
+}
+#wg-path-feedback,
+#wg-outcome,
+#wg-preview-count,
+.wg-pick-note {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+#wg-path-feedback {
+  margin-top: 5px;
+}
+#wg-preview-count {
+  color: var(--green);
+}
+#wg-outcome {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.wg-pick-head {
+  font-size: 14px;
+  gap: 9px;
+  border-top: 1px solid var(--line);
+  margin-top: 15px;
+  padding-top: 12px;
+}
+.wg-pick-head .text-button {
+  margin-left: auto;
+  font-size: 12px;
+}
+.wg-pick-note {
+  margin: 0 0 9px;
+}
+.wg-filter select,
+.wg-filter input {
+  font-size: 13px;
+}
+#wg-candidates {
+  margin-top: 8px;
+  max-height: clamp(158px, 29vh, 360px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+#wg-candidates .wg-empty {
+  padding: 20px 10px;
+  text-align: center;
+}
+#wg-candidates .wg-empty button {
+  margin-left: 10px;
+}
+.wg-candidate {
+  padding: 8px 10px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border: 0;
+  border-radius: 8px;
+  margin-bottom: 3px;
+}
+.wg-candidate:hover {
+  background: var(--inset, var(--bg));
+}
+.wg-candidate[data-selected='true'] {
+  background: var(--good-bg, var(--bg));
+}
+.wg-candidate > label {
+  cursor: pointer;
+}
+.wg-candidate input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--green, #0b7454);
+  cursor: pointer;
+  padding: 0;
+}
+.wg-candidate-info {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+  font-size: 13px;
+}
+.wg-candidate-title {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.wg-candidate-title strong {
+  font-size: 13px;
+}
+.wg-candidate .wg-task,
+.wg-candidate .wg-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wg-decision {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+}
+.wg-decision small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.wg-candidate[data-selected='true'] .wg-decision small {
+  color: var(--green);
+}
+.wg-decision .text-button {
+  padding: 0;
+  font-size: 12px;
+}
+.wg-key {
+  display: inline-block;
+  font: 11px var(--mono, monospace);
+  color: var(--muted);
+  font-weight: 400;
+}
+.wg-session .wg-key {
+  display: block;
+  margin-top: 4px;
+}
+#wg-rule-summary {
+  background: var(--inset, var(--bg));
+  margin: 13px 14px 0;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+#wg-rule-summary p {
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 3px 0 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.wg-avatar {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 650;
+  background: var(--hover, var(--bg));
+  width: 27px;
+  height: 27px;
+  color: var(--link, var(--ink));
+}
+.wg-message[data-self='true'] .wg-avatar {
+  background: var(--good-bg, var(--bg));
+  color: var(--green, var(--ink));
+}
+@media (max-width: 570px) {
+  #wg-create-form > header,
+  #wg-create-form > .dialog-actions,
+  .wg-setup {
+    padding: 12px;
+  }
+  .wg-rules {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .wg-rules label {
+    padding: 9px 10px;
+  }
+  .wg-folders {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .wg-folder,
+  .wg-folders select {
+    flex: none;
+    max-width: 110px;
+  }
+  .wg-pick-head {
+    gap: 4px 9px;
+    flex-wrap: wrap;
+  }
+  .wg-candidate {
+    padding: 9px 6px;
+  }
+  .wg-key {
+    font-size: 10px;
+  }
+  #wg-outcome {
+    width: 100%;
+  }
+}
+
+#wg-stream {
+  container-type: inline-size;
+}
+#wg-welcome:not([hidden]) {
+  display: grid;
+  align-content: center;
+  min-height: 100%;
+  max-width: 505px;
+  margin: auto;
+  gap: 14px;
+  padding: 12px 0;
+}
+#wg-welcome h4,
+#wg-welcome p {
+  text-align: center;
+  margin: 0;
+}
+#wg-welcome h4 {
+  font-weight: 650;
+  letter-spacing: 0.015em;
+  font-size: 18px;
+}
+#wg-welcome p,
+#wg-welcome span {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+#wg-welcome > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+#wg-welcome button {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+#wg-welcome strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--link, #3f78bc);
+  width: 100%;
+}
+#wg-welcome strong svg:last-child {
+  margin-left: auto;
+}
+#wg-welcome button:is(:hover, :focus-visible) {
+  background: var(--hover, var(--bg));
+  border-color: var(--link, #3f78bc);
+}
+@container (max-width:425px) {
+  #wg-welcome:not([hidden]) {
+    gap: 9px;
+    padding-block: 6px;
+  }
+  #wg-welcome h4 {
+    font-size: 16px;
+  }
+  #wg-welcome > div {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  #wg-welcome button {
+    padding: 8px 12px;
+    gap: 3px;
+  }
+  #wg-welcome p {
+    display: none;
+  }
+}
+
+@media (max-width: 530px) {
+  .wg-toolbar label,
+  .wg-toolbar #wg-sync {
+    display: none;
+  }
+  .wg-toolbar #wg-select {
+    flex: 1;
+    min-width: 0;
+  }
+  .wg-toolbar .primary {
+    padding: 7px 10px;
+  }
+}
